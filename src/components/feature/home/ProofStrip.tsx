@@ -1,37 +1,32 @@
-import Row from '@/components/common/Row';
-import TextElement from '@/components/common/TextElement';
+import { STATS } from '@/assets/data/site.data';
+import CountUp from '@/components/common/CountUp';
+import Reveal from '@/components/common/Reveal';
 
-const stats = [
-  { value: '3+', label: 'years of experience' },
-  { value: '7+', label: 'production tenants across 2 SaaS platforms' },
-  { value: '5', label: 'engineer product teams' },
-];
-
-const ProofStrip = () => {
-  return (
-    <Row className="w-full justify-center bg-white py-4 md:py-6">
-      <Row className="w-[90%] flex-col divide-y divide-gray-200 md:w-[80%] md:flex-row md:justify-between md:divide-x md:divide-y-0">
-        {stats.map(stat => (
-          <Row
-            key={stat.label}
-            className="w-full flex-col items-center gap-1 py-3 text-center md:py-0"
-          >
-            <TextElement as="h2" className="text-[#8121d0] !border-none">
-              {' '}
-              {stat.value}
-            </TextElement>
-
-            <TextElement
-              as="p"
-              className="line-clamp-none text-[10px] text-[#211F20] md:text-[14px]"
-            >
-              {stat.label}
-            </TextElement>
-          </Row>
-        ))}
-      </Row>
-    </Row>
-  );
-};
+/** Inverted band (navy on light theme, light on dark) to break the rhythm. */
+const ProofStrip = () => (
+  <section id="proof" className="bg-foreground text-background">
+    <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-10 px-5 py-14 md:py-16 lg:grid-cols-4">
+      {STATS.map((stat, i) => (
+        <Reveal
+          key={stat.label}
+          delay={i * 100}
+          className="border-background/15 pr-4 lg:border-l lg:pl-8 lg:first:border-l-0 lg:first:pl-0"
+        >
+          <p className="font-display text-primary text-5xl font-extrabold md:text-6xl">
+            <CountUp
+              value={stat.value}
+              prefix={stat.prefix}
+              suffix={stat.suffix}
+            />
+          </p>
+          <p className="mt-3 text-base font-semibold">{stat.label}</p>
+          <p className="text-background/60 mt-1 text-sm leading-relaxed">
+            {stat.detail}
+          </p>
+        </Reveal>
+      ))}
+    </div>
+  </section>
+);
 
 export default ProofStrip;

@@ -1,73 +1,89 @@
-import type { Metadata } from 'next';
 import './globals.css';
+
+import type { Metadata, Viewport } from 'next';
+import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { Toaster } from 'sonner';
-import Row from '@/components/common/Row';
+
+import { SITE } from '@/assets/data/site.data';
+import Footer from '@/components/common/Footer';
 import Navbar from '@/components/common/Navbar';
-import HeaderSection from '@/components/feature/home/Header';
-import ProofStrip from '@/components/feature/home/ProofStrip';
-import ContactSection from '@/components/feature/home/Contant';
+import SpotlightEffect from '@/components/common/SpotlightEffect';
 import WhatsAppButton from '@/components/common/WhatsAppButton';
 
-import { Poppins } from 'next/font/google';
-import localFont from 'next/font/local';
-
-export const cotoris = localFont({
-  src: '../assets/fonts/CotorisBold.ttf',
-  variable: '--font-cotoris',
-  display: 'swap',
-});
-
-export const poppins = Poppins({
+// Modern geometric sans: body text, UI, and (at 800) all headings.
+const sans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-poppins',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-jakarta',
   display: 'swap',
 });
+
+// Code-style labels.
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+});
+
+const description = `${SITE.name}, Full-Stack Software Engineer and Technical Lead in Lahore. ${SITE.oneLiner} Next.js, NestJS, PostgreSQL, Node.js, React, TypeScript.`;
 
 export const metadata: Metadata = {
-  title: 'Waqar Hussain | Full-Stack Software Engineer',
-  description:
-    'Waqar Hussain — Full-Stack Software Engineer building multi-tenant SaaS platforms (Tickato, Friday) and real-time systems in production.',
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name} | Technical Lead · Full-Stack Engineer`,
+    template: `%s | ${SITE.name}`,
+  },
+  description,
   keywords: [
     'Full-Stack Software Engineer',
-    'React.js',
-    'Next.js',
-    'Node.js',
-    'NestJS',
-    'Tailwind CSS',
+    'Technical Lead',
     'Multi-Tenant SaaS',
-    'Real-Time Systems',
+    'Next.js',
+    'NestJS',
+    'PostgreSQL',
+    'Node.js',
+    'React',
     'TypeScript',
+    'Performance',
+    'Real-Time Systems',
+    'Lahore',
   ],
-  authors: [
-    { name: 'Waqar Hussain', url: 'https://waqar-portfolio-azure.vercel.app' },
-  ],
+  authors: [{ name: SITE.name, url: SITE.url }],
   openGraph: {
-    title: 'Waqar Hussain | Full-Stack Software Engineer',
-    description:
-      'Full-Stack Software Engineer building multi-tenant SaaS platforms and real-time systems in production.',
-    url: 'https://waqar-portfolio-azure.vercel.app',
-    siteName: 'Waqar Hussain Portfolio',
+    title: `${SITE.name} | ${SITE.tagline}`,
+    description,
+    url: SITE.url,
+    siteName: SITE.name,
     images: [
       {
-        url: '/waqar.png',
-        width: 600,
-        height: 600,
-        alt: 'Waqar Hussain',
+        url: '/waqar-portrait.png',
+        width: 900,
+        height: 1234,
+        alt: SITE.name,
       },
     ],
-    locale: 'en-US',
+    locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Waqar Hussain | Full-Stack Software Engineer',
-    description:
-      'Full-Stack Software Engineer building multi-tenant SaaS platforms and real-time systems in production.',
-    creator: '@waqarhussain',
-    images: ['/waqar.png'],
+    title: `${SITE.name} | ${SITE.tagline}`,
+    description,
+    images: ['/waqar-portrait.png'],
   },
 };
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0d1321' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f5f2' },
+  ],
+};
+
+// Runs before paint so the page never flashes the wrong theme.
+// Saved choice wins; otherwise follow the OS, defaulting to the dark brand look.
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}var r=document.documentElement;r.classList.toggle('dark',t==='dark');r.style.colorScheme=t}catch(e){document.documentElement.classList.add('dark')}})()`;
 
 export default function RootLayout({
   children,
@@ -75,36 +91,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${poppins.variable} ${cotoris.variable} antialiased`}>
-        <Toaster
-          position="bottom-right"
-          richColors
-          toastOptions={{
-            classNames: {
-              toast:
-                'rounded-lg border px-4 py-3 shadow-md flex items-start gap-3 w-full max-w-sm bg-[#F6FFF9] border-[#48C1B5] text-[#2F3F53] font-[400]',
-              title: 'text-[#27303A] font-[600]',
-              description: 'text-[14px] text-[#2F3F53]',
-              actionButton: 'bg-transparent text-[#48C1B5]',
-              cancelButton: 'text-[#979FA9]',
-              closeButton: 'text-[#979FA9] hover:text-black',
-            },
-          }}
-        />
-
+    <html
+      lang="en"
+      className={`dark ${sans.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <noscript>
+          <style>{`.reveal,.rise{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
+      <body className="min-h-screen antialiased">
+        <a
+          href="#main"
+          className="focus:bg-primary focus:text-primary-foreground sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:px-4 focus:py-2"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main">{children}</main>
+        <Footer />
         <WhatsAppButton />
-        <Row className="flex-col justify-center bg-[#e1ebed]">
-          <Row className="w-full flex-col bg-[#291c3a]">
-            <Navbar className="" />
-            <HeaderSection />
-          </Row>
-
-          <ProofStrip />
-
-          <main className="mt-4 w-[98%] md:w-[90%]">{children}</main>
-          <ContactSection />
-        </Row>
+        <SpotlightEffect />
+        <Toaster position="bottom-left" theme="system" richColors />
       </body>
     </html>
   );

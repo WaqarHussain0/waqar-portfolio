@@ -1,68 +1,92 @@
-import {
-  DiNodejsSmall,
-  DiMongodb,
-  DiPostgresql,
-  DiReact,
-} from 'react-icons/di';
-
-import {
-  SiTailwindcss,
-  SiTypescript,
-  SiExpress,
-  SiNestjs,
-  SiRedux,
-  SiNextdotjs,
-  SiSocketdotio,
-  SiElectron,
-  SiShadcnui,
-} from 'react-icons/si';
-
-import { GrMysql, GrGraphQl } from 'react-icons/gr';
-
-export interface ISkillData {
-  name: string;
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-}
-
-export interface ISkillCategory {
+export interface ISkillGroup {
   title: string;
-  skills: ISkillData[];
+  /** Monospace label, styled like a code identifier. */
+  key: string;
+  skills: string[];
 }
 
-const SkillsData: ISkillCategory[] = [
+const SkillsData: ISkillGroup[] = [
   {
-    title: 'Modern Frontend Systems',
+    title: 'Frontend',
+    key: 'frontend',
     skills: [
-      { name: 'React', icon: DiReact },
-      { name: 'Next.js', icon: SiNextdotjs },
-      { name: 'Redux', icon: SiRedux },
-      { name: 'TypeScript', icon: SiTypescript },
-      { name: 'Tailwind CSS', icon: SiTailwindcss },
-      { name: 'ShadCN UI', icon: SiShadcnui },
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Redux Toolkit',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Electron',
+      'AG Grid',
     ],
   },
   {
-    title: 'Scalable Backend & Real-Time Systems',
+    title: 'Backend & APIs',
+    key: 'backend',
     skills: [
-      { name: 'Node.js', icon: DiNodejsSmall },
-      { name: 'Express', icon: SiExpress },
-      { name: 'NestJS', icon: SiNestjs },
-      { name: 'GraphQL', icon: GrGraphQl },
-      { name: 'Socket.IO', icon: SiSocketdotio },
-    ],
-  },
-
-  {
-    title: 'Database Architecture',
-    skills: [
-      { name: 'MongoDB', icon: DiMongodb },
-      { name: 'PostgreSQL', icon: DiPostgresql },
-      { name: 'MySQL', icon: GrMysql },
+      'NestJS',
+      'Node.js',
+      'Express',
+      'REST',
+      'GraphQL',
+      'WebSockets',
+      'RabbitMQ',
+      'Redis',
+      'TypeORM',
+      'Swagger / OpenAPI',
     ],
   },
   {
-    title: 'Desktop & Cross-Platform Applications',
-    skills: [{ name: 'Electron', icon: SiElectron }],
+    title: 'Data',
+    key: 'data',
+    skills: [
+      'PostgreSQL',
+      'MongoDB',
+      'MySQL',
+      'Database design',
+      'Indexing',
+      'Query optimization',
+    ],
+  },
+  {
+    title: 'Architecture',
+    key: 'architecture',
+    skills: [
+      'Multi-tenant SaaS',
+      'Tenant isolation',
+      'Real-time systems',
+      'Queue-based processing',
+      'Fallback, retries, timeouts',
+      'Performance',
+    ],
+  },
+  {
+    title: 'AI, infra & observability',
+    key: 'infra',
+    skills: [
+      'OpenAI',
+      'Gemini',
+      'Grok',
+      'Docker',
+      'Grafana',
+      'Azure',
+      'Scripted VM deployments',
+    ],
+  },
+  {
+    title: 'Auth, testing & leadership',
+    key: 'practice',
+    skills: [
+      'JWT',
+      'OAuth',
+      'NextAuth',
+      'RBAC',
+      'Jest',
+      'Supertest',
+      'Code review',
+      'Mentoring',
+      'Work breakdown',
+    ],
   },
 ];
 

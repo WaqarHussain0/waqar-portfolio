@@ -7,21 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-sans: var(--font-jakarta), 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-jakarta), 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -38,6 +26,9 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-highlight: var(--highlight);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -47,163 +38,422 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
+/* Light theme: warm paper, navy ink, same orange accents (darker for contrast) */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.75rem;
+  --background: #f7f5f2;
+  --foreground: #0d1321;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #0d1321;
+  --popover: #ffffff;
+  --popover-foreground: #0d1321;
+  --primary: #ea580c;
+  --primary-foreground: #ffffff;
+  --secondary: #efece7;
+  --secondary-foreground: #0d1321;
+  --muted: #efece7;
+  --muted-foreground: #5b6578;
+  --accent: #fff1e6;
+  --accent-foreground: #9a3412;
+  --highlight: #c2410c;
+  --line: #d6d2cb;
+  --destructive: #dc2626;
+  --border: #e4e0d9;
+  --input: #ddd8d0;
+  --ring: #f97316;
+  --glow: rgba(249, 115, 22, 0.14);
+  --grid: rgba(13, 19, 33, 0.05);
 }
 
+/* Dark theme: the LinkedIn banner palette */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #0d1321;
+  --foreground: #e6e9ef;
+  --surface: #121a2c;
+  --card: #121a2c;
+  --card-foreground: #e6e9ef;
+  --popover: #121a2c;
+  --popover-foreground: #e6e9ef;
+  --primary: #f97316;
+  --primary-foreground: #0d1321;
+  --secondary: #1a2438;
+  --secondary-foreground: #e6e9ef;
+  --muted: #1a2438;
+  --muted-foreground: #8a94a6;
+  --accent: rgba(249, 115, 22, 0.12);
+  --accent-foreground: #fdba74;
+  --highlight: #fdba74;
+  --line: #34405a;
+  --destructive: #f87171;
+  --border: #222d44;
+  --input: #2a3650;
+  --ring: #fb923c;
+  --glow: rgba(249, 115, 22, 0.18);
+  --grid: rgba(230, 233, 239, 0.035);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+  ::selection {
+    background: rgba(249, 115, 22, 0.3);
   }
 }
 
-.name-animation {
-  overflow: hidden;
-  white-space: nowrap;
-  animation: revealName 2s linear infinite alternate;
+/* ===== Typography ===== */
+/* Headings: bold sans, tightly tracked. */
+.font-display {
+  letter-spacing: -0.035em;
 }
 
-@keyframes revealName {
-  0% {
-    width: 0;
-  }
-  20% {
-    width: 10%;
-  }
-  40% {
-    width: 30%;
-  }
-  60% {
-    width: 60%;
-  }
-  80% {
-    width: 90%;
-  }
-  100% {
-    width: 100%;
-  }
+/* Key words in a heading: same font, upright, in the brand orange. */
+.accent {
+  color: var(--highlight);
 }
 
-.cotoris {
-  font-family: var(--font-cotoris);
-}
-
-.poppins {
-  font-family: var(--font-poppins);
-}
-
-.poppinsRegular {
-  font-family: var(--font-poppins);
-  font-weight: 400;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  /* IE and Edge */
-  scrollbar-width: none;
-  /* Firefox */
-}
-
-/* ===== Global Scrollbar Styles ===== */
+/* ===== Scrollbar ===== */
 * {
   scrollbar-width: thin;
-  /* For Firefox */
-  scrollbar-color: #888 #f1f1f1;
-  /* thumb color | track color */
+  scrollbar-color: var(--line) transparent;
 }
 
-/* For Chrome, Edge, and Safari */
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* ===== Backgrounds ===== */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 20%, black 30%, transparent 75%);
 }
 
-*::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  /* track color */
+.glow {
+  background: radial-gradient(circle, var(--glow), transparent 65%);
+  animation: glow-drift 14s ease-in-out infinite alternate;
 }
 
-*::-webkit-scrollbar-thumb {
-  background-color: #888;
-  /* thumb color */
-  border-radius: 10px;
-  border: 2px solid #f1f1f1;
-  /* space around thumb */
+@keyframes glow-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-60px, 40px, 0) scale(1.08);
+  }
 }
 
-*::-webkit-scrollbar-thumb:hover {
-  background-color: #555;
-  /* darker on hover */
+/* ===== Hero load-in ===== */
+.rise {
+  opacity: 0;
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Underline sweep under the highlighted words */
+.sweep {
+  background-image: linear-gradient(
+    90deg,
+    rgba(249, 115, 22, 0.35),
+    rgba(249, 115, 22, 0.35)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 0% 0.14em;
+  animation: sweep 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s forwards;
+}
+
+@keyframes sweep {
+  to {
+    background-size: 100% 0.14em;
+  }
+}
+
+/* ===== Scroll reveal ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Architecture diagram ===== */
+.draw path,
+.draw rect {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: draw 1.6s ease forwards;
+  animation-delay: var(--d, 300ms);
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.node-pulse {
+  animation: node-pulse 3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ===== Portrait ring ===== */
+.spin-slow {
+  animation: spin 24s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ===== Marquee ===== */
+.marquee {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== Sync bars (order sync visual) ===== */
+.bar-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--bar-delay, 0ms);
+}
+
+[data-visible='true'] .bar-fill {
+  transform: scaleX(var(--bar, 1));
+}
+
+.bar-fill-y {
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--bar-delay, 0ms);
+}
+
+[data-visible='true'] .bar-fill-y {
+  transform: scaleY(1);
+}
+
+/* ===== Bento visuals ===== */
+/* Team dots pop in one after another. */
+.pop {
+  opacity: 0;
+  transform: scale(0.3);
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: var(--pop-delay, 0ms);
+}
+
+[data-visible='true'] .pop {
+  opacity: 1;
+  transform: none;
+}
+
+/* A pulse travelling along a line (LLM fallback chain). */
+.travel {
+  animation: travel 3.6s ease-in-out infinite;
+}
+
+@keyframes travel {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* Work blocks sliding along a thread lane (POS threads). */
+.lane-block {
+  animation: lane 4s linear infinite;
+  animation-delay: var(--lane-delay, 0s);
+}
+
+@keyframes lane {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(520%);
+  }
+}
+
+/* ===== Accordion rows ===== */
+.collapse-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.collapse-grid[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.collapse-grid > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ===== Card spotlight (follows cursor) ===== */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(249, 115, 22, 0.1),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* ===== Scroll progress (scroll-driven, Chromium) ===== */
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: progress linear both;
+  animation-timeline: scroll(root);
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: none;
+  }
+}
+
+/* ===== Theme switch (View Transitions) ===== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-delay: 0ms !important;
+  }
+  .reveal,
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee-track,
+  .travel,
+  .lane-block,
+  .glow,
+  .float,
+  .spin-slow {
+    animation: none !important;
+  }
 }

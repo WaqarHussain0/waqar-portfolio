@@ -1,126 +1,135 @@
-import AnimatedIcon from '@/components/common/AnimatedIcon';
-import Row from '@/components/common/Row';
-import TextElement from '@/components/common/TextElement';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardDescription, CardTitle } from '@/components/ui/card';
-import Image, { StaticImageData } from 'next/image';
-import { ImOffice } from 'react-icons/im';
-import { LuArrowUpRight } from 'react-icons/lu';
+import Image from 'next/image';
 
-export interface IRole {
-  designation: string;
-  startDate: string;
-  endDate: string | null;
-}
+import { ExperienceData } from '@/assets/data/experience.data';
+import Expandable from '@/components/common/Expandable';
+import Reveal from '@/components/common/Reveal';
+import { cn } from '@/lib/utils';
 
-export interface ICompanyExperience {
-  companyName: string;
-  location: string;
-  imgSrc: string | StaticImageData;
-  websiteLink: string;
-  roles: IRole[];
-}
+const roles = ExperienceData.flatMap(company =>
+  company.roles.map(role => ({ ...role, company })),
+);
 
-interface IExperienceSectionProps {
-  experiences: ICompanyExperience[];
-}
-const ExperienceSection: React.FC<IExperienceSectionProps> = ({
-  experiences,
-}) => {
-  return (
-    <Row id="about" className="w-full justify-center">
-      <Row className="w-full flex-col items-center justify-between gap-4 md:px-0">
-        <Row className="items-center gap-3 text-[#291c3a]">
-          <Row className="flex-col gap-2">
-            <Row className="gap-2">
-              <AnimatedIcon Icon={ImOffice} />
+const Experience = () => (
+  <section id="experience" className="border-border bg-surface/50 border-y">
+    <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:py-28 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <Reveal>
+          <p className="text-primary mb-4 flex items-center gap-3 font-mono text-xs tracking-widest uppercase">
+            <span className="bg-primary h-px w-8" />
+            02 / experience
+          </p>
+          <h2 className="font-display text-4xl leading-[1.05] font-extrabold md:text-6xl">
+            Intern to <span className="accent">tech lead</span> in under three
+            years.
+          </h2>
+        </Reveal>
 
-              <TextElement as="h2">Experience</TextElement>
-            </Row>
-            <TextElement as="p">
-              My professional journey and work experience
-            </TextElement>
-          </Row>
-        </Row>
-
-        <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {experiences.map(company => (
-            <Card
-              key={company.companyName}
-              className="w-full px-4 py-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+        <Reveal delay={120} className="mt-10 grid grid-cols-3 gap-3">
+          {[
+            { value: ExperienceData.length, label: 'companies' },
+            { value: roles.length, label: 'roles' },
+            { value: 'Mar 2024', label: 'started' },
+          ].map(item => (
+            <div
+              key={item.label}
+              className="border-border bg-card rounded-2xl border p-4"
             >
-              <Row className="gap-4">
-                {/* Company Logo */}
-                <div className="relative size-[50px]">
-                  <Image
-                    src={company.imgSrc}
-                    alt={`${company.companyName} Logo`}
-                    fill
-                    className="object-contain"
-                    priority
-                    fetchPriority="high"
-                  />
-                </div>
-
-                <Row className="w-full flex-1 flex-col items-start gap-3">
-                  {/* Company Name */}
-
-                  <a
-                    href={company.websiteLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group underline"
-                  >
-                    <Row className="items-center gap-1">
-                      <CardDescription className="poppins text-[12px] font-normal md:text-[16px] lg:text-[18px]">
-                        {company.companyName}
-                      </CardDescription>
-
-                      <LuArrowUpRight className="size-4 transition" />
-                    </Row>
-                  </a>
-
-                  {/* Roles */}
-
-                  <Row className="flex-col items-start gap-4 border-l pl-2">
-                    {company.roles.map((role: IRole) => (
-                      <Row
-                        key={`${role.designation}-${role.startDate}`}
-                        className="flex-col items-start"
-                      >
-                        <CardTitle className="text-base">
-                          {role.designation}
-                        </CardTitle>
-
-                        <CardDescription className="poppinsRegular text-sm">
-                          {role.startDate} -{' '}
-                          {role.endDate ? (
-                            role.endDate
-                          ) : (
-                            <span className="text-green-700">Present</span>
-                          )}
-                        </CardDescription>
-                      </Row>
-                    ))}
-                  </Row>
-
-                  <Row className="gap-2">
-                    <Badge variant={'outline'} className="">
-                      {company.location}
-                    </Badge>
-
-                    <Badge variant={'outline'} className="">
-                      Onsite
-                    </Badge>
-                  </Row>
-                </Row>
-              </Row>
-            </Card>
+              <p className="font-display text-2xl font-extrabold">
+                {item.value}
+              </p>
+              <p className="text-muted-foreground mt-1 text-xs">{item.label}</p>
+            </div>
           ))}
-        </div>
-      </Row>
-    </Row>
-  );
-};
+        </Reveal>
 
-export default ExperienceSection;
+        <Reveal delay={200} className="mt-6 flex items-center gap-3">
+          {ExperienceData.map(company => (
+            <a
+              key={company.company}
+              href={company.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={company.company}
+              className="border-border relative size-12 overflow-hidden rounded-xl border bg-white p-1.5 transition-transform hover:-translate-y-0.5"
+            >
+              <Image
+                src={company.logo}
+                alt={`${company.company} logo`}
+                className="size-full object-contain"
+              />
+            </a>
+          ))}
+        </Reveal>
+      </div>
+
+      <ol className="border-line relative border-l">
+        {roles.map((role, i) => (
+          <Reveal
+            as="li"
+            key={`${role.company.company}-${role.title}`}
+            delay={i * 80}
+            className="relative pb-12 pl-8 last:pb-0 md:pl-10"
+          >
+            <span
+              aria-hidden
+              className={cn(
+                'border-background absolute top-2 -left-[7px] size-3.5 rounded-full border-2',
+                role.current ? 'bg-primary' : 'bg-line',
+              )}
+            >
+              {role.current && (
+                <span className="bg-primary absolute inset-0 animate-ping rounded-full opacity-60" />
+              )}
+            </span>
+
+            <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
+              {role.period}
+            </p>
+            <h3 className="font-display mt-2 text-2xl font-extrabold md:text-3xl">
+              {role.title}
+            </h3>
+            <a
+              href={role.company.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary mt-1 inline-flex items-center gap-2 text-sm font-semibold transition-colors"
+            >
+              <span className="relative size-5 overflow-hidden rounded bg-white p-0.5">
+                <Image
+                  src={role.company.logo}
+                  alt=""
+                  className="size-full object-contain"
+                />
+              </span>
+              {role.company.company}
+            </a>
+            {role.note && (
+              <p className="accent mt-3 text-base font-semibold">{role.note}</p>
+            )}
+            <p className="text-muted-foreground mt-3 max-w-xl text-lg leading-relaxed">
+              {role.summary}
+            </p>
+            <Expandable
+              label="Details"
+              openLabel="Hide details"
+              className="mt-4"
+            >
+              <ul className="text-muted-foreground space-y-2 leading-relaxed">
+                {role.bullets.map(item => (
+                  <li key={item} className="flex gap-3">
+                    <span aria-hidden className="text-primary">
+                      •
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </Expandable>
+          </Reveal>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
+
+export default Experience;

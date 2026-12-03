@@ -1,231 +1,239 @@
-export interface ICaseStudy {
-  context: string;
-  role: string;
-  architecture: string;
-  engineeringDecision?: string;
-  status: string;
-}
+// Writing format (matches LinkedIn): one-line summary → Role → bullets → Stack.
+// Only numbers that appear on the resume are used.
 
 export interface IProject {
-  id: number;
+  slug: string;
   name: string;
+  tagline: string;
+  /** One-line key result, shown before the project is expanded. */
+  highlight: string;
+  summary: string;
   role: string;
-  description: string;
-  techStacks: string[];
-  contributions: string[];
-  caseStudy?: ICaseStudy;
+  /** Short label shown as a badge, e.g. "Sole developer". */
+  badge?: string;
+  bullets: string[];
+  stack: string[];
+  status?: string;
+  featured?: boolean;
 }
 
 const ProjectsData: IProject[] = [
   {
-    id: 0,
-    name: 'Friday — Multi-Tenant SaaS for Food & Retail Chains',
-    role: 'Full-Stack Owner — Admin Console & POS',
-    description:
-      'In-house SaaS product letting food and retail chains manage multiple stores, menus, and terminals under one account.',
-    techStacks: ['React', 'Electron', 'Next.js'],
-    contributions: [],
-    caseStudy: {
-      context:
-        'In-house SaaS product letting food and retail chains manage multiple stores, menus, and terminals under one account.',
-      role: 'Full-stack owner of the admin/tenant-onboarding console and the POS (React + Electron); also contributing to the HQ-App (Next.js). Part of a 5-engineer product team.',
-      architecture:
-        'Designed and built a shared email-template and notification system consumed by both the admin console and the tenant-facing back-office app, avoiding duplicated logic per application.',
-      engineeringDecision:
-        'After identifying performance, functional, and scalability gaps in v1 — particularly around adapting the platform per tenant — leading the v2 redesign.',
-      status:
-        '5 pilot tenants live, architected to onboard additional franchise-style clients.',
-    },
-  },
-
-  {
-    id: 1,
-    name: 'Trading Simulation Platform - Desktop App (Electron)',
-    role: 'Full-Stack Developer',
-    description:
-      'A cross-platform desktop trading simulation built for financial training institutions, enabling instructors to run real-market workflows with zero financial risk.',
-    techStacks: ['Electron', 'React.js', 'TypeScript', 'Node.js', 'PostgreSQL'],
-    contributions: [
-      'Architected the full application from scratch using Electron + React, designing both the desktop shell and the trading interface.',
-      'Built a real-time market data simulation engine, replicating live order books, price ticks, and portfolio tracking.',
-      'Implemented role-based access — instructors control sessions while students trade in isolated sandboxes simultaneously.',
-      'Integrated a performance dashboard for instructors to review student decisions and outcomes post-session.',
-      'Reduced student onboarding time for real-market training workflows significantly — allowing institutions to run structured trading sessions without any financial exposure or third-party platform dependency.',
+    slug: 'friday',
+    highlight:
+      '22,000 orders synced in 16 minutes, down from over 1 hour for 10,000.',
+    name: 'Friday',
+    tagline: 'Multi-tenant SaaS for food and retail chains',
+    summary:
+      'An in-house SaaS platform that lets food and retail chains run their stores, menus and POS terminals from one account.',
+    role: 'Technical Lead & Product Manager (since Sep 2026). Full-Stack Engineer before that.',
+    badge: 'Leading an 11-person team',
+    bullets: [
+      'Runs as a Docker setup on a private VM behind a VPN, with RabbitMQ and Redis queues and scripted pre-prod deployments.',
+      'Lead the 11-person engineering and QA team (9 developers, 2 QA) on V3: architecture and module-level decisions, code review, and hands-on work when no developer is free.',
+      'Split the platform into modules across all applications, assigned ownership to teams, and report progress to senior management.',
+      'Sped up POS-to-back-office order sync from over 1 hour for 10,000 orders to 22,000 orders in 16 minutes with batching, polling, parallel processing, database indexing and fewer database round trips.',
+      'Fixed "app not responding" freezes in the Electron POS by splitting it into two threads: one for the UI and backend, one for database and sync work.',
+      'Added OpenAI, Gemini and Grok fallback with retries and timeouts to the LLM module, and extended it to read menus supplied as images, PDFs or websites.',
+      'Extended Grafana to cover container health for the database, queue and AI module, AI token consumption, and slow-responding APIs.',
+      'Built the shared email-template and notification system used by the admin console and the tenant back-office app.',
+      'Brought 3 junior engineers from internship to owning modules end to end.',
     ],
-  },
-
-  {
-    id: 2,
-    name: 'Accred - Event Management Platform',
-    role: 'Full-Stack Developer',
-    description:
-      'A large-scale event management platform built for stadiums and media organizations, streamlining staff coordination and operational setup for high-attendance events.',
-    techStacks: ['React.js', 'NestJS', 'PostgreSQL', 'Node.js', 'TypeScript'],
-    contributions: [
-      'Engineered a CSV-based bulk staff onboarding system, allowing event managers to import and assign hundreds of personnel in a single upload.',
-      'Built role-specific access flows for stadium staff, media teams, and administrators — each with tailored dashboards and permissions.',
-      'Developed the backend API layer handling staff records, event scheduling, and credential management.',
-      'Implemented validation and error-reporting on CSV imports to ensure data integrity at scale.',
-      'Cut manual event setup time by 60% — enabling operations teams to onboard large volumes of staff in minutes rather than hours.',
-    ],
-  },
-
-  {
-    id: 3,
-    name: 'Tickato - Multi-Tenant SaaS Ticketing Platform',
-    role: 'Full-Stack Developer',
-    description:
-      'A scalable multi-tenant SaaS ticketing system serving multiple enterprise clients simultaneously — each with fully isolated data, branding, and infrastructure configuration.',
-    techStacks: [
+    stack: [
       'Next.js',
-      'React.js',
-      'NestJS',
-      'PostgreSQL',
-      'MongoDB',
-      'Azure',
-      'TypeScript',
-    ],
-    contributions: [
-      'Architected the multi-tenancy layer with tenant-isolated PostgreSQL databases, ensuring zero data bleed between clients.',
-      'Built three separate applications: Admin portal, Customer-facing ticketing app, and Backend management dashboard.',
-      'Designed per-tenant Azure storage configurations and white-label email delivery pipelines, allowing each client to operate under their own brand.',
-      'Developed a Custom Email Template Editor enabling clients to design and manage transactional emails without engineering support.',
-      'Built a Dynamic Ticket Editor for per-event ticket customization — layouts, fields, and branding all configurable per client.',
-      'Reduced time-to-launch for new tenants by eliminating manual setup dependencies, with the platform supporting multiple enterprise clients concurrently with full data isolation.',
-    ],
-  },
-  {
-    id: 4,
-    name: 'Vanir Volcano - Internal Construction ERP Transformation',
-    role: 'Full-Stack Developer',
-    description:
-      'Designed and delivered a production-grade internal ERP platform replacing Excel-based estimation workflows. The system centralized vendor management, construction planning, takeoffs, and reporting while enforcing strict role-based access control to protect operational data.',
-    techStacks: [
-      'Next.js (App Router)',
-      'NextAuth',
-      'Tailwind CSS',
-      'shadcn/ui',
-      'NestJS',
-      'TypeORM',
-      'PostgreSQL',
-      'JWT',
+      'React',
+      'Electron',
+      'Node.js',
+      'RabbitMQ',
+      'Redis',
       'Docker',
+      'Grafana',
+      'OpenAI',
+      'Gemini',
+      'Grok',
     ],
-    contributions: [
-      'Led complete system architecture and full-stack development from requirement analysis to production deployment.',
-      'Replaced manual Excel-based estimation processes with a centralized ERP system, significantly improving workflow efficiency and data reliability.',
-      'Designed secure JWT-based RBAC system restricting functionality by user role (Admin, Estimator, Viewer).',
-      'Engineered modular ERP components including vendor management, builder management, community planning, elevations, and construction takeoffs.',
-      'Built a dynamic SKU-based pricing engine supporting multi-vendor cost comparison for accurate estimation workflows.',
-      'Delivered production-ready Dockerized system 50% ahead of timeline with optimized indexed queries for scalable performance.',
-    ],
+    status:
+      'V3 is in customer trial with 2 tenants, and about 8 existing tenants are to migrate.',
+    featured: true,
   },
-
   {
-    id: 5,
-    name: 'High-Performance Server-Side Grid Engine (AG Grid Optimization)',
-    role: 'Full-Stack Engineer',
-    description:
-      'Developed a reusable server-side grid engine to handle large datasets efficiently, migrating heavy client-side operations to backend-driven processing while removing dependency on licensed enterprise plugins.',
-    techStacks: ['React.js', 'AG Grid', 'Tailwind CSS', 'shadcn/ui'],
-    contributions: [
-      'Migrated client-heavy grid operations to a scalable server-side model to support large datasets.',
-      'Reduced grid load time by approximately 40% through optimized rendering and data batching strategies.',
-      'Implemented advanced grid capabilities including filtering, sorting, pagination, aggregation, pivoting, and global search without paid extensions.',
-      'Built reusable, configurable grid utilities adopted across multiple internal applications.',
-      'Enabled CSV and Excel export for large datasets while maintaining performance efficiency.',
-      'Eliminated enterprise licensing dependency, reducing recurring operational costs.',
+    slug: 'tickato',
+    highlight:
+      'A separate database and storage per tenant, live with 2 production tenants.',
+    name: 'Tickato',
+    tagline: 'Multi-tenant ticketing platform',
+    summary:
+      'A white-label ticketing SaaS where each client gets its own data, storage and branding.',
+    role: 'Full-Stack Engineer on a 5-engineer team. Owned the multi-tenancy admin console and white-label email templates.',
+    badge: '2 production tenants',
+    bullets: [
+      'Designed tenant isolation with a separate PostgreSQL database and Azure storage per tenant.',
+      'Built OAuth-secured APIs documented with Swagger/OpenAPI.',
+      'Built the white-label email templates and an editor so clients can manage transactional emails themselves.',
+      'Built a ticket editor for per-event layouts, fields and branding.',
+      'Shipped to 2 production tenants.',
     ],
+    stack: ['Next.js', 'React', 'NestJS', 'PostgreSQL', 'Azure', 'TypeScript'],
+    featured: true,
   },
-
   {
-    id: 6,
-    name: 'PureCS - Rule-Based Lab Report Automation Platform',
-    role: 'Full-Stack Engineer',
-    description:
-      'Contributed to an intranet healthcare system enabling automated processing of patient lab reports through CSV/XLS ingestion, rule-based validation, and real-time analytics dashboards.',
-    techStacks: [
-      'Next.js (App Router)',
-      'Tailwind CSS',
+    slug: 'vanir-volcano',
+    highlight:
+      'Replaced Excel-based estimation with one ERP, built end to end.',
+    name: 'Vanir Volcano',
+    tagline: 'Construction ERP',
+    summary:
+      'An internal ERP that replaced Excel-based estimation for a construction business: vendors, builders, community planning, elevations and takeoffs in one system.',
+    role: 'Sole developer. Owned delivery end to end, including client communication, demos and QA guidelines.',
+    badge: 'Sole developer',
+    bullets: [
+      'Designed the architecture and built the full stack, from requirements to a Dockerized production deployment.',
+      'Built JWT-based role-based access for Admin, Estimator and Viewer roles.',
+      'Built a SKU-based pricing engine that compares costs across vendors for estimates.',
+      'Indexed the main query paths in PostgreSQL.',
+    ],
+    stack: [
+      'Next.js',
+      'NextAuth',
       'NestJS',
       'TypeORM',
       'PostgreSQL',
-      'JWT',
-    ],
-    contributions: [
-      'Enhanced and extended production Next.js modules to improve workflow usability and system stability.',
-      'Designed REST APIs powering dynamic dashboards for real-time statistical insights.',
-      'Implemented rule-based data processing logic to automate CSV/XLS lab report ingestion.',
-      'Optimized backend queries and resolved performance bottlenecks to improve processing efficiency.',
-      'Collaborated closely with stakeholders to refine complex healthcare business rules.',
-    ],
-  },
-
-  {
-    id: 7,
-    name: 'Medical Equipment Real-Time Tracking & Audit System',
-    role: 'Full-Stack Engineer',
-    description:
-      'Built a real-time equipment tracking system enabling healthcare facilities to log tool usage during treatments, monitor inventory, and maintain structured audit histories.',
-    techStacks: [
-      'Next.js (App Router)',
+      'Docker',
       'Tailwind CSS',
-      'NestJS',
-      'GraphQL',
-      'Apollo Server',
-      'TypeORM',
-      'PostgreSQL',
-      'JWT',
-      'WebSockets',
     ],
-    contributions: [
-      'Developed secure backend APIs using NestJS and GraphQL for structured equipment data management.',
-      'Integrated WebSocket-based real-time updates for live tool usage tracking.',
-      'Designed relational database schema to ensure complete audit traceability.',
-      'Built intuitive admin dashboards for inventory monitoring and lifecycle tracking.',
-      'Implemented automated email alerts for critical equipment events.',
-    ],
+    featured: true,
   },
-
   {
-    id: 8,
-    name: 'MMA - HIPAA-Compliant Patient Management Platform',
-    role: 'Backend Engineer',
-    description:
-      'Contributed to a mature HIPAA-compliant healthcare platform supporting ADHD patient management, appointment scheduling, and secure medical record integrations.',
-    techStacks: ['NestJS', 'Node.js', 'Express.js', 'PostgreSQL', 'TypeORM'],
-    contributions: [
-      'Maintained and optimized backend APIs to improve system reliability and performance.',
-      'Developed automated appointment reminder and notification services.',
-      'Integrated third-party healthcare systems (including DrChrono) for secure patient record synchronization.',
-      'Resolved production-critical issues and supported compliance-driven enhancements.',
-      'Improved backend maintainability through structured service-layer refactoring.',
+    slug: 'ag-grid-engine',
+    highlight:
+      'Server-side search, filter, sort and pivot without an Enterprise license.',
+    name: 'Server-side grid engine',
+    tagline: 'AG Grid for large datasets',
+    summary:
+      'A reusable server-side engine for AG Grid, built instead of buying an AG Grid Enterprise license.',
+    role: 'Full-Stack Engineer.',
+    badge: 'No Enterprise license needed',
+    bullets: [
+      'Moved search, filtering, pagination and sorting for large datasets to the server.',
+      'Added pivoting, aggregation, and CSV and Excel export.',
+      'Packaged it as configurable utilities reused across internal applications.',
     ],
+    stack: ['React', 'AG Grid', 'Node.js', 'TypeScript', 'shadcn/ui'],
+    featured: true,
   },
-
   {
-    id: 9,
-    name: 'Racepark - Real-Time Multiplayer Scoring & Event Engine',
-    role: 'Full-Stack Engineer',
-    description:
-      'Developed a real-time racing statistics and scoring system deployed across multiple Racepark venues, processing live gameplay events and broadcasting instant score updates to players and administrators.',
-    techStacks: [
-      'React.js',
-      'Tailwind CSS',
-      'NestJS',
-      'WebSockets',
-      'MongoDB',
-      'Mongoose',
+    slug: 'racepark',
+    highlight: 'Live scores and leaderboards pushed over WebSockets.',
+    name: 'Racepark',
+    tagline: 'Real-time racing statistics',
+    summary:
+      'A real-time scoring and statistics portal for racing venues, with live leaderboards.',
+    role: 'Backend engineer. Built the backend; a teammate built the frontend.',
+    bullets: [
+      'Built an event-driven backend that processes live race events.',
+      'Built a configurable scoring engine whose rules admins can change.',
+      'Broadcast live score and leaderboard updates over WebSockets.',
+      'Integrated a third-party API.',
     ],
-    contributions: [
-      'Designed event-driven backend architecture to process live gameplay events in real time.',
-      'Implemented configurable scoring engine allowing dynamic rule adjustments by non-technical admins.',
-      'Built WebSocket-based broadcasting system delivering instant score updates across gaming stations.',
-      'Developed customer-facing React application for live race statistics display.',
-      'Built admin dashboard for scoring rule management and operational configuration.',
-      'Supported deployment across four physical Racepark venues.',
+    stack: ['NestJS', 'WebSockets', 'MongoDB', 'Mongoose', 'Node.js'],
+    featured: true,
+  },
+  {
+    slug: 'trading-simulator',
+    highlight:
+      'Instructors run live market sessions while students trade in sandboxes.',
+    name: 'Trading simulator',
+    tagline: 'Electron desktop app for instructor-led training',
+    summary:
+      'A cross-platform desktop trading simulation that lets instructors run market workflows with students, with no real money involved.',
+    role: 'Sole developer.',
+    badge: 'Sole developer',
+    bullets: [
+      'Built the desktop shell and trading interface with Electron and React.',
+      'Built a market simulation with order books, price ticks and portfolio tracking.',
+      'Instructors control sessions while students trade in separate sandboxes.',
+      'Added an instructor dashboard to review student decisions after a session.',
     ],
+    stack: ['Electron', 'React', 'TypeScript', 'Node.js', 'PostgreSQL'],
+    featured: true,
+  },
+  {
+    slug: 'nutricare',
+    highlight: 'Client management used by 100+ nutritionists.',
+    name: 'Nutricare',
+    tagline: 'Client management for nutritionists',
+    summary: 'A client management system used by 100+ nutritionists.',
+    role: 'Full-Stack Engineer.',
+    badge: '100+ nutritionists',
+    bullets: [
+      'Built a reusable component library for the frontend.',
+      'Set up NextAuth authentication against a NestJS backend.',
+    ],
+    stack: ['Next.js', 'NextAuth', 'NestJS', 'TypeScript'],
+  },
+  {
+    slug: 'accred',
+    highlight: 'One CSV upload replaces manual staff entry.',
+    name: 'Accred',
+    tagline: 'Staff onboarding for large events',
+    summary:
+      'Event operations software for stadiums and media teams. I built a CSV bulk staff-onboarding tool that replaced manual entry.',
+    role: 'Full-Stack Engineer. Built the bulk-onboarding tool on my own.',
+    bullets: [
+      'Event managers import and assign staff in one CSV upload.',
+      'Validates every row and reports errors before anything is saved.',
+      'Role-specific access for stadium staff, media teams and administrators.',
+    ],
+    stack: ['React', 'NestJS', 'PostgreSQL', 'TypeScript'],
+  },
+  {
+    slug: 'purecs',
+    highlight: 'Rule-based ingestion of CSV and XLS lab reports.',
+    name: 'PureCS',
+    tagline: 'Lab report automation',
+    summary:
+      'An intranet healthcare system that processes patient lab reports from CSV and XLS files using rule-based validation.',
+    role: 'Full-Stack Engineer on an existing product.',
+    bullets: [
+      'Implemented rule-based processing for CSV and XLS lab report ingestion.',
+      'Built REST APIs for the statistics dashboards.',
+      'Fixed slow queries and other backend bottlenecks.',
+    ],
+    stack: ['Next.js', 'NestJS', 'TypeORM', 'PostgreSQL'],
+  },
+  {
+    slug: 'csv-management',
+    highlight: 'GraphQL data transformation and visualization.',
+    name: 'CSV Management',
+    tagline: 'Data transformation and visualization',
+    summary:
+      'A platform for transforming uploaded data and visualizing the results.',
+    role: 'Architect and Full-Stack Engineer.',
+    bullets: ['Architected the GraphQL API and data transformation layer.'],
+    stack: ['GraphQL', 'NestJS', 'Next.js'],
+  },
+  {
+    slug: 'mma',
+    highlight: 'Kept a production scheduling app running for its client.',
+    name: 'MMA Healthcare',
+    tagline: 'Patient scheduling',
+    summary:
+      'A scheduling app for a healthcare provider, already in production.',
+    role: 'Backend maintenance.',
+    bullets: [
+      'Resolved client-reported issues in the scheduling app.',
+      'Worked on appointment reminders and notifications.',
+    ],
+    stack: ['Node.js', 'Express', 'MySQL'],
   },
 ];
+
+export const SIDE_PROJECT = {
+  name: 'Expenso',
+  tagline: 'Personal finance, built in public',
+  summary:
+    'A free personal-finance tracker with a read-only AI assistant that answers questions about your spending but never changes your data.',
+  role: 'Side project. Design, build and writing.',
+};
 
 export default ProjectsData;

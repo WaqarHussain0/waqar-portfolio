@@ -1,32 +1,22 @@
-'use client';
-
 import { FaWhatsapp } from 'react-icons/fa';
-import TextElement from './TextElement';
 
-const WhatsAppButton = () => {
-  const contactNumber = '923174945496';
-  const message = 'Hi Waqar, I want to discuss a project.';
+import { SITE } from '@/assets/data/site.data';
 
-  return (
-    <div className="group fixed right-6 bottom-6 z-50">
-      <a
-        href={`https://wa.me/${contactNumber}?text=${encodeURIComponent(message)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 px-4 py-2 text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:shadow-green-500/40 md:px-5 md:py-3"
-      >
-        <FaWhatsapp className="size-5 md:size-6.5" />
+const message = 'Hi Waqar, I want to discuss a project.';
 
-        {/* Expanding Text */}
-        <TextElement className="overflow-hidden whitespace-nowrap text-white transition-all duration-500">
-          Let’s chat on WhatsApp
-        </TextElement>
-      </a>
-
-      {/* Soft Glow Effect */}
-      <div className="absolute inset-0 -z-10 animate-pulse rounded-full bg-green-500 opacity-30 blur-xl"></div>
-    </div>
-  );
-};
+const WhatsAppButton = () => (
+  <a
+    href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    className="group border-border bg-surface/90 text-foreground fixed right-5 bottom-5 z-50 flex h-12 items-center gap-0 overflow-hidden rounded-full border pr-3.5 pl-3.5 shadow-lg backdrop-blur transition-all duration-300 hover:gap-2 hover:border-[#25d366]/60"
+  >
+    <FaWhatsapp className="size-5 shrink-0 text-[#25d366]" />
+    <span className="max-w-0 text-sm font-medium whitespace-nowrap opacity-0 transition-all duration-300 group-hover:max-w-40 group-hover:opacity-100">
+      Chat on WhatsApp
+    </span>
+  </a>
+);
 
 export default WhatsAppButton;
